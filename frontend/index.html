@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeEats - Allergen Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🥗 SafeEats</h1>
+            <p class="tagline">Scan food labels to detect allergens instantly</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Allergen Selection -->
+            <section class="allergen-selection">
+                <h2>Select Your Allergens</h2>
+                <div id="allergenList" class="allergen-grid">
+                    <!-- Allergens will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Scan Options -->
+            <section class="scan-section">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="image">📷 Scan Image</button>
+                    <button class="tab-button" data-tab="text">📝 Enter Text</button>
+                </div>
+
+                <!-- Image Upload Tab -->
+                <div id="imageTab" class="tab-content active">
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <div class="upload-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Click to upload or drag and drop</p>
+                            <p class="upload-hint">PNG, JPG, WEBP up to 10MB</p>
+                        </div>
+                        <img id="previewImage" class="preview-image" style="display: none;">
+                    </div>
+                    <button id="scanImageBtn" class="btn btn-primary" disabled>Scan Image</button>
+                </div>
+
+                <!-- Text Input Tab -->
+                <div id="textTab" class="tab-content">
+                    <textarea
+                        id="ingredientText"
+                        placeholder="Paste ingredient list here..."
+                        rows="8"
+                    ></textarea>
+                    <button id="scanTextBtn" class="btn btn-primary">Analyze Text</button>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <h2>Results</h2>
+
+                <div id="safetyStatus" class="safety-status">
+                    <!-- Will be populated dynamically -->
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Detected Text</h3>
+                        <div id="detectedText" class="detected-text"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Allergen Analysis</h3>
+                        <div id="allergenResults" class="allergen-results">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ocr-stats" id="ocrStats" style="display: none;">
+                    <p><strong>OCR Confidence:</strong> <span id="confidence"></span>%</p>
+                    <p><strong>Words Detected:</strong> <span id="wordCount"></span></p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>SafeEats v1.0.0 | Always verify with product packaging</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
